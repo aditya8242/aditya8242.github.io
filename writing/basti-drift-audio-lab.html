@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering an In-Browser Vocal Studio — Aditya Chavan</title>
+  <meta name="description" content="Single-file Web Audio microphone capture, embedded audio buffers, and open DAW project portability.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-row">
+        <a class="site-name" href="../index.html">Aditya Chavan</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../work.html">Work</a>
+          <a href="../writing.html" aria-current="page">Writing</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <header class="essay-header">
+        <p class="essay-meta">November 2026 &middot; 4 min read</p>
+        <h1 class="essay-title">Engineering an In-Browser Vocal Studio</h1>
+        <p class="essay-subtitle">Zero-dependency Web Audio capture and open DAW portability.</p>
+      </header>
+
+      <article class="essay-body">
+        <p>
+          Rehearsing vocals over an instrumental rarely requires a twelve-gigabyte workstation, audio routing drivers, and a separate notes window. By the time the software finishes indexing plugins, creative focus has already evaporated.
+        </p>
+        <p>
+          For <a href="https://github.com/aditya8242/basti-drift-audio-lab" target="_blank" rel="noopener noreferrer">Basti Drift</a>, I compressed the entire vocal rehearsal booth into a single static HTML document driven by native browser APIs.
+        </p>
+
+        <h2>Local Capture, Zero Server Uploads</h2>
+        <p>
+          The instrumental sits embedded inside the page via data URI so playback starts immediately offline. Using <code>MediaStream</code> and <code>MediaRecorder</code>, one keypress arms the hardware microphone and writes completed <code>.webm</code> takes directly to local disk—no network upload, no external storage.
+        </p>
+
+        <blockquote class="pull-quote">
+          Tools that start instantaneously protect creative momentum better than tools packed with unused features.
+        </blockquote>
+
+        <h2>Avoiding Proprietary Session Lock-In</h2>
+        <p>
+          Closed session formats isolate music across operating systems. Storing the master arrangement in the open XML/ZIP <code>.dawproject</code> container preserves track timing, tempo markers, and automation across Linux, Windows, and macOS without vendor lock-in.<sup class="fn-ref"><a href="#fn1" id="fnref1">1</a></sup>
+        </p>
+
+        <section class="footnotes" aria-label="Footnotes">
+          <ol>
+            <li id="fn1">Live studio: <a href="https://aditya8242.github.io/basti-drift-audio-lab/" target="_blank" rel="noopener noreferrer">basti-drift-audio-lab</a>. <a class="fn-back" href="#fnref1" aria-label="Back to reference 1">&#8617;</a></li>
+          </ol>
+        </section>
+      </article>
+
+      <div class="essay-return">
+        <a class="text-link" href="../writing.html">&larr; All Writing</a>
+        <a class="text-link" href="why-modern-screen-time-is-mathematically-flawed.html">Next: Screen Time Math</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>2026</span>
+        <a href="mailto:aditya.h.chavan@gmail.com">aditya.h.chavan@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

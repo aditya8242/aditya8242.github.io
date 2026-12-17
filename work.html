@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work — Aditya Chavan</title>
+  <meta name="description" content="Selected systems architecture, operating system primitives, network protocols, and backend software by Aditya Chavan.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-row">
+        <a class="site-name" href="index.html">Aditya Chavan</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="work.html" aria-current="page">Work</a>
+          <a href="writing.html">Writing</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap--wide">
+      <section class="page-intro">
+        <h1>Work</h1>
+        <p>Five systems built from first principles—operating system internals, wire protocols, binary containers, and local-first tools.</p>
+      </section>
+
+      <article id="omniscreen" class="plate">
+        <figure class="plate-figure">
+          <img src="plates/omniscreen.svg" width="960" height="540" alt="OmniScreen interval union sweep-line engine diagram showing overlapping device sessions merged into true exposure.">
+        </figure>
+        <div class="plate-header">
+          <h2 class="plate-title">OmniScreen</h2>
+          <span class="plate-year">2026</span>
+        </div>
+        <p class="plate-statement">
+          Screen time tools double-count hours whenever two displays are active at once; OmniScreen computes the true mathematical union locally over Wi-Fi.
+        </p>
+        <p class="plate-narrative">
+          Personal screen telemetry reveals when you wake, what you read, and when you stop—it does not belong on a remote server. I paired a silent Win32 ctypes daemon with monotonic sleep-gap detection against a native Kotlin sensor querying raw Android usage events clamped to local midnight. Devices discover each other via UDP broadcast on port 8766 and merge intervals in O(N log N) time inside a host-locked SQLite WAL database.
+        </p>
+        <div class="plate-links">
+          <a class="text-link" href="https://getomniscreen.vercel.app" target="_blank" rel="noopener noreferrer">Live Application</a>
+          <a class="text-link" href="https://github.com/aditya8242/omniscreen-agent" target="_blank" rel="noopener noreferrer">Source</a>
+          <a class="text-link" href="writing/why-modern-screen-time-is-mathematically-flawed.html">Read Essay</a>
+        </div>
+      </article>
+
+      <article id="ftp-server" class="plate">
+        <figure class="plate-figure">
+          <img src="plates/ftp-server.svg" width="960" height="540" alt="Concurrent FTP server architecture showing master socket listener branching into isolated child PIDs over a 4KB byte stream.">
+        </figure>
+        <div class="plate-header">
+          <h2 class="plate-title">Concurrent FTP Server</h2>
+          <span class="plate-year">2026</span>
+        </div>
+        <p class="plate-statement">
+          A single-threaded server blocks every waiting client on one slow disk read; isolating each connection in its own POSIX process eliminates contention.
+        </p>
+        <p class="plate-narrative">
+          Built directly on raw C sockets with zero protocol abstractions. The parent process binds port 2121, accepts incoming TCP connections, and forks an independent child worker that closes inherited descriptors before negotiating transfers. A deterministic line protocol sends the file size header ahead of raw 4 KB stream chunks, ensuring explicit framing and clean teardown across concurrent downloads.
+        </p>
+        <div class="plate-links">
+          <a class="text-link" href="https://github.com/aditya8242/ConcurrentFTPServer" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article id="ironvault" class="plate">
+        <figure class="plate-figure">
+          <img src="plates/ironvault.svg" width="960" height="540" alt="IronVault binary archive container specification showing 3-byte magic header, 4-byte metadata length, entry records, and XOR stream.">
+        </figure>
+        <div class="plate-header">
+          <h2 class="plate-title">IronVault</h2>
+          <span class="plate-year">2026</span>
+        </div>
+        <p class="plate-statement">
+          Packing mixed directory trees into one encrypted binary archive without compression bloat or external dependencies.
+        </p>
+        <p class="plate-narrative">
+          Written in pure Java to understand binary container framing at the byte level. The encoder writes a 3-byte magic signature (0x495641), records exact relative paths and byte lengths across 18 supported file formats, and applies a reversible keystream cipher over the serialized payload. Unpacking validates the header structure before reconstructing the directory hierarchy byte for byte.
+        </p>
+        <div class="plate-links">
+          <a class="text-link" href="https://github.com/aditya8242/IronVault" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article id="cvfs" class="plate">
+        <figure class="plate-figure">
+          <img src="plates/cvfs.svg" width="960" height="540" alt="CVFS in-memory Unix file system layout showing User File Descriptor Table referencing File Table and Inode blocks.">
+        </figure>
+        <div class="plate-header">
+          <h2 class="plate-title">Customized Virtual File System</h2>
+          <span class="plate-year">2025</span>
+        </div>
+        <p class="plate-statement">
+          Modeling Unix file indirection in user space makes kernel internals tangible without risking a host disk partition.
+        </p>
+        <p class="plate-narrative">
+          Implemented in C++ after the traditional Unix file system hierarchy: a User File Descriptor Table pointing into an open File Table, which tracks independent read and write byte offsets into fixed Inode records. Seven core system calls—creat, open, read, write, unlink, stat, and ls—enforce file permissions, link counts, and contiguous 1 KB heap buffers behind a custom interactive shell.
+        </p>
+        <div class="plate-links">
+          <a class="text-link" href="https://github.com/aditya8242/CustomizedVirtualFileSystem" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+
+      <article id="edutrack" class="plate">
+        <figure class="plate-figure">
+          <img src="plates/edutrack.svg" width="960" height="540" alt="EduTrack layered backend schematic showing REST controller, service invariants, Mongo repository, and container deployment.">
+        </figure>
+        <div class="plate-header">
+          <h2 class="plate-title">EduTrack</h2>
+          <span class="plate-year">2025</span>
+        </div>
+        <p class="plate-statement">
+          Academic and fee records corrode quickly when validation rules leak across HTTP routes and database queries.
+        </p>
+        <p class="plate-narrative">
+          Constructed in Java 17 and Spring Boot around strict Controller, Service, and Repository boundaries. Each layer communicates through explicit contracts so persistence changes never alter request validation, and business invariants remain testable in isolation. Packaged as a Docker image connected to MongoDB Atlas for repeatable deployment.
+        </p>
+        <div class="plate-links">
+          <a class="text-link" href="https://edutrack-3426.onrender.com" target="_blank" rel="noopener noreferrer">Live API</a>
+          <a class="text-link" href="https://github.com/aditya8242/EduTrack" target="_blank" rel="noopener noreferrer">Source</a>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>2026</span>
+        <a href="mailto:aditya.h.chavan@gmail.com">aditya.h.chavan@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

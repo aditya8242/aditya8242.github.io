@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Modern Screen Time is Mathematically Flawed — Aditya Chavan</title>
+  <meta name="description" content="Replacing naive device scalar sums with a local-first O(N log N) sweep-line interval union engine in Python and Kotlin.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-row">
+        <a class="site-name" href="../index.html">Aditya Chavan</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../work.html">Work</a>
+          <a href="../writing.html" aria-current="page">Writing</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <header class="essay-header">
+        <p class="essay-meta">November 2026 &middot; 6 min read</p>
+        <h1 class="essay-title">Why Modern Screen Time is Mathematically Flawed</h1>
+        <p class="essay-subtitle">Building a local-first cross-device interval union engine in Python and Kotlin.</p>
+      </header>
+
+      <article class="essay-body">
+        <p>
+          Screen time tools fail at basic set theory: they add independent device totals instead of computing the union of overlapping time intervals.<sup class="fn-ref"><a href="#fn1" id="fnref1">1</a></sup>
+        </p>
+        <p>
+          If you work two hours on a laptop while answering phone messages for thirty minutes in between, standard dashboards report two hours and thirty minutes of screen time. Your eyes saw illuminated glass for two hours—the overlapping thirty minutes measured fragmented attention, not extra duration.
+        </p>
+        <p>
+          To solve this without uploading personal activity logs to remote servers, I built <a href="../work.html#omniscreen">OmniScreen</a>, an open-source local-first telemetry engine across Windows and Android.
+        </p>
+
+        <blockquote class="pull-quote">
+          One minute of wall-clock time should never count as two minutes of physical screen exposure.
+        </blockquote>
+
+        <h2>1. Scalar Sum vs. Interval Union</h2>
+        <p>
+          Operating systems observe usage as discrete intervals <code>S = [t_start, t_end]</code>. Conventional aggregation sums durations per device independently, double-counting concurrent use. True exposure is the measure of the union across all devices:
+        </p>
+<pre><code>True Exposure             = Measure( Union of [t_start, t_end] across Devices 1..N )
+Second-Screening Duration = Raw Sum - True Exposure
+Attention Fragmentation   = ( Second-Screening Duration / True Exposure ) * 100%</code></pre>
+
+        <h2>2. Computing the Union in O(N log N)</h2>
+        <p>
+          Sorting session intervals by start timestamp allows a linear sweep-line pass to merge overlapping or contiguous spans in under two milliseconds across thousands of records:
+        </p>
+<pre><code>def calculate_interval_union(sessions: list[tuple[float, float]]) -> float:
+    if not sessions:
+        return 0.0
+
+    sorted_intervals = sorted(sessions, key=lambda x: x[0])
+    merged = []
+    cur_start, cur_end = sorted_intervals[0]
+
+    for start, end in sorted_intervals[1:]:
+        if start &lt;= cur_end:
+            cur_end = max(cur_end, end)
+        else:
+            merged.append((cur_start, cur_end))
+            cur_start, cur_end = start, end
+
+    merged.append((cur_start, cur_end))
+    return sum(end - start for start, end in merged)</code></pre>
+
+        <h2>3. Local-First Storage with SQLite WAL</h2>
+        <p>
+          Application switch logs reveal when you wake up, what you focus on, and when you step away. Keeping that ledger on local hardware eliminates third-party custody risks. The Windows hub enables SQLite Write-Ahead Logging (WAL) so dashboard reads never block background device syncs, while mutating endpoints enforce strict <code>localhost</code> checks.<sup class="fn-ref"><a href="#fn2" id="fnref2">2</a></sup>
+        </p>
+<pre><code>PRAGMA journal_mode=WAL;
+PRAGMA synchronous=NORMAL;
+PRAGMA busy_timeout=15000;</code></pre>
+
+        <h2>4. Native Sensors &amp; Zero-Relay Discovery</h2>
+        <p>
+          On Windows, a headless tray daemon polls <code>GetForegroundWindow()</code> via <code>ctypes</code> and checks elapsed wall-clock gaps between ticks so sleep or hibernation periods are excluded cleanly. On Android, a native Kotlin client queries <code>UsageStatsManager.queryEvents()</code> clamped to local midnight (<code>00:00:00</code>) and discovers the desktop hub over LAN UDP broadcast on port <code>8766</code>.
+        </p>
+        <p>
+          Source and releases live on <a href="https://github.com/aditya8242/omniscreen-agent" target="_blank" rel="noopener noreferrer">GitHub</a> under GPL-3.0.
+        </p>
+
+        <section class="footnotes" aria-label="Footnotes">
+          <ol>
+            <li id="fn1">Standard OS digital wellbeing tools (iOS Screen Time, Android Digital Wellbeing, Windows Focus) each track isolated timelines without cross-platform interval reconciliation. <a class="fn-back" href="#fnref1" aria-label="Back to reference 1">&#8617;</a></li>
+            <li id="fn2">Mutating endpoints (<code>/api/device/rename</code>, <code>/api/device/delete</code>) reject non-loopback origin addresses even on trusted local Wi-Fi subnets. <a class="fn-back" href="#fnref2" aria-label="Back to reference 2">&#8617;</a></li>
+          </ol>
+        </section>
+      </article>
+
+      <div class="essay-return">
+        <a class="text-link" href="../writing.html">&larr; All Writing</a>
+        <a class="text-link" href="../work.html#omniscreen">View OmniScreen Plate</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>2026</span>
+        <a href="mailto:aditya.h.chavan@gmail.com">aditya.h.chavan@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

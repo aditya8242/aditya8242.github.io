@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="EduTrack Three-Layer Backend Architecture Plate">
+  <rect width="960" height="540" fill="#F5F5F7"/>
+  <g font-family="ui-monospace, Menlo, monospace" fill="#111111" stroke-linecap="square">
+    <text x="64" y="64" font-size="12" fill="#6E6E73" letter-spacing="1.5">PLATE 05 — EDUTRACK LAYERED REST BACKEND (JAVA 17 / SPRING BOOT)</text>
+    <line x1="64" y1="80" x2="896" y2="80" stroke="#E5E5EA" stroke-width="1"/>
+
+    <!-- Layer 1 -->
+    <rect x="64" y="136" width="184" height="176" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+    <text x="82" y="168" font-size="11" fill="#6E6E73">BOUNDARY 01</text>
+    <text x="82" y="194" font-size="12" font-weight="600">REST Controller</text>
+    <line x1="82" y1="210" x2="230" y2="210" stroke="#E5E5EA" stroke-width="1"/>
+    <text x="82" y="236" font-size="11">GET  /courses</text>
+    <text x="82" y="258" font-size="11">POST /students</text>
+    <text x="82" y="280" font-size="11">PUT  /fees/:id</text>
+
+    <line x1="248" y1="224" x2="288" y2="224" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Layer 2 -->
+    <rect x="288" y="136" width="184" height="176" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+    <text x="306" y="168" font-size="11" fill="#6E6E73">BOUNDARY 02</text>
+    <text x="306" y="194" font-size="12" font-weight="600">Service Layer</text>
+    <line x1="306" y1="210" x2="454" y2="210" stroke="#E5E5EA" stroke-width="1"/>
+    <text x="306" y="236" font-size="11">Fee invariants</text>
+    <text x="306" y="258" font-size="11">Batch checks</text>
+    <text x="306" y="280" font-size="11">DTO mapping</text>
+
+    <line x1="472" y1="224" x2="512" y2="224" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Layer 3 -->
+    <rect x="512" y="136" width="184" height="176" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+    <text x="530" y="168" font-size="11" fill="#6E6E73">BOUNDARY 03</text>
+    <text x="530" y="194" font-size="12" font-weight="600">Repository</text>
+    <line x1="530" y1="210" x2="678" y2="210" stroke="#E5E5EA" stroke-width="1"/>
+    <text x="530" y="236" font-size="11">MongoRepository</text>
+    <text x="530" y="258" font-size="11">Indexed queries</text>
+    <text x="530" y="280" font-size="11">CRUD contracts</text>
+
+    <line x1="696" y1="224" x2="736" y2="224" stroke="#111111" stroke-width="1.5"/>
+
+    <!-- Persistence -->
+    <rect x="736" y="136" width="160" height="176" fill="#111111"/>
+    <text x="754" y="168" font-size="11" fill="#E5E5EA">PERSISTENCE</text>
+    <text x="754" y="194" font-size="12" fill="#FFFFFF" font-weight="600">MongoDB Atlas</text>
+    <line x1="754" y1="210" x2="878" y2="210" stroke="#2C2C2E" stroke-width="1"/>
+    <text x="754" y="236" font-size="11" fill="#E5E5EA">Collections:</text>
+    <text x="754" y="258" font-size="11" fill="#FFFFFF">students</text>
+    <text x="754" y="280" font-size="11" fill="#FFFFFF">courses / fees</text>
+
+    <!-- Runtime strip -->
+    <line x1="64" y1="368" x2="896" y2="368" stroke="#E5E5EA" stroke-width="1"/>
+    <text x="64" y="400" font-size="11" fill="#6E6E73">PACKAGING &amp; DEPLOYMENT</text>
+    <rect x="64" y="418" width="832" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
+    <text x="84" y="449" font-size="11">DOCKER CONTAINER  ->  RENDER PAAS  ->  CLOUD ATLAS TLS  (STRICT BOUNDARY ISOLATION)</text>
+  </g>
+</svg>

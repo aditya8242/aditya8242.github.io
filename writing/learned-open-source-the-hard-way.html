@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Learned Open Source the Hard Way — Aditya Chavan</title>
+  <meta name="description" content="Failing publicly on a C header pull request, earning a second chance, and learning what maintainer trust requires.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'self';">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <div class="header-row">
+        <a class="site-name" href="../index.html">Aditya Chavan</a>
+        <nav class="site-nav" aria-label="Primary">
+          <a href="../work.html">Work</a>
+          <a href="../writing.html" aria-current="page">Writing</a>
+          <a href="../about.html">About</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap">
+      <header class="essay-header">
+        <p class="essay-meta">October 2025 &middot; 4 min read</p>
+        <h1 class="essay-title">I Learned Open Source the Hard Way</h1>
+        <p class="essay-subtitle">On failing publicly and earning maintainer trust.</p>
+      </header>
+
+      <article class="essay-body">
+        <p>
+          I wanted a quick open-source merge—a green contribution square and something easy to point at. So I searched GitHub for starter issues and found a straightforward request: add doc comments to a C header file.
+        </p>
+        <p>
+          Instead of asking what the library did or how C documentation tools parse comments, I asked how fast I could close the ticket. I pasted a seven-hundred-line header into an AI prompt, copied the result without reading the diff or the repository README, and opened a pull request.
+        </p>
+
+        <h2>The Check</h2>
+        <p>
+          Hours later, the maintainer responded. The generated comments were inaccurate—and worse, working lines of C code had been silently stripped out of the header.
+        </p>
+        <p>
+          Rather than slowing down, I repeated the error. I generated another pass, still unreviewed, and pushed again. This time the maintainer told me directly to stop touching the repository.
+        </p>
+
+        <blockquote class="pull-quote">
+          Maintainers are not gatekeepers; they are the last line of defense for people who rely on their software.
+        </blockquote>
+
+        <h2>Doing the Actual Work</h2>
+        <p>
+          Once the sting faded, I reread every comment he left. He was protecting his codebase and his time from careless noise. I apologized honestly and asked for one final attempt.<sup class="fn-ref"><a href="#fn1" id="fnref1">1</a></sup> He agreed.
+        </p>
+        <p>
+          This time I read the README first, learned how the INI parser behaved in memory, distinguished JavaDoc conventions from Doxygen tags used in C, wrote every annotation incrementally by hand, and audited every changed line before pushing.
+        </p>
+        <p>
+          Within hours, the pull request was clean, accurate, and merged. That single failure taught me more than a dozen trivial patches ever could: tools accelerate engineering only when you take personal ownership of every line.
+        </p>
+
+        <section class="footnotes" aria-label="Footnotes">
+          <ol>
+            <li id="fn1">Merged as pull request #24 in <code>ccgargantua/ini</code>. <a class="fn-back" href="#fnref1" aria-label="Back to reference 1">&#8617;</a></li>
+          </ol>
+        </section>
+      </article>
+
+      <div class="essay-return">
+        <a class="text-link" href="../writing.html">&larr; All Writing</a>
+        <a class="text-link" href="simplicity-systems-discipline.html">Previous: Simplicity &amp; Discipline</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <span>2026</span>
+        <a href="mailto:aditya.h.chavan@gmail.com">aditya.h.chavan@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
