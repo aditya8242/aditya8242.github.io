@@ -1,46 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="IronVault Binary Container and Cipher Layout Plate">
-  <rect width="960" height="540" fill="#F5F5F7"/>
-  <g font-family="ui-monospace, Menlo, monospace" fill="#111111" stroke-linecap="square">
-    <text x="64" y="64" font-size="12" fill="#6E6E73" letter-spacing="1.5">PLATE 04 — IRONVAULT BINARY ARCHIVE CONTAINER (JAVA / ZERO DEPENDENCY)</text>
-    <line x1="64" y1="80" x2="896" y2="80" stroke="#E5E5EA" stroke-width="1"/>
+  <style>
+    .bg { fill: #F5F5F7; }
+    .card { fill: #FFFFFF; stroke: #111111; }
+    .solid { fill: #111111; }
+    .ink-text { fill: #111111; }
+    .inv-text { fill: #FFFFFF; }
+    .inv-sub { fill: #E5E5EA; }
+    .muted-text { fill: #6E6E73; }
+    .rule { stroke: #E5E5EA; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111111; }
+      .card { fill: #080808; stroke: #F5F5F7; }
+      .solid { fill: #F5F5F7; }
+      .ink-text { fill: #F5F5F7; }
+      .inv-text { fill: #080808; }
+      .inv-sub { fill: #6E6E73; }
+      .muted-text { fill: #8E8E93; }
+      .rule { stroke: #2C2C2E; }
+    }
+  </style>
+  <rect width="960" height="540" class="bg"/>
+  <g font-family="ui-monospace, Menlo, monospace" stroke-linecap="square">
+    <text x="64" y="64" font-size="12" class="muted-text" letter-spacing="1.5">PLATE 04 — IRONVAULT BINARY ARCHIVE CONTAINER (JAVA / ZERO DEPENDENCY)</text>
+    <line x1="64" y1="80" x2="896" y2="80" class="rule" stroke-width="1"/>
 
-    <!-- Byte Offset Header -->
-    <text x="64" y="132" font-size="11" fill="#6E6E73">0x0000</text>
-    <text x="196" y="132" font-size="11" fill="#6E6E73">0x0003</text>
-    <text x="348" y="132" font-size="11" fill="#6E6E73">0x0007</text>
-    <text x="612" y="132" font-size="11" fill="#6E6E73">0x0007 + N</text>
+    <text x="64" y="132" font-size="11" class="muted-text">0x0000</text>
+    <text x="196" y="132" font-size="11" class="muted-text">0x0003</text>
+    <text x="348" y="132" font-size="11" class="muted-text">0x0007</text>
+    <text x="612" y="132" font-size="11" class="muted-text">0x0007 + N</text>
 
-    <!-- Binary Container Blocks -->
-    <rect x="64" y="148" width="132" height="96" fill="#111111"/>
-    <text x="80" y="188" font-size="12" fill="#FFFFFF" font-weight="600">MAGIC</text>
-    <text x="80" y="210" font-size="11" fill="#E5E5EA">0x495641 (3B)</text>
+    <rect x="64" y="148" width="132" height="96" class="solid"/>
+    <text x="80" y="188" font-size="12" class="inv-text" font-weight="600">MAGIC</text>
+    <text x="80" y="210" font-size="11" class="inv-sub">0x495641 (3B)</text>
 
-    <rect x="196" y="148" width="152" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-    <text x="214" y="188" font-size="12" font-weight="600">META_LEN</text>
-    <text x="214" y="210" font-size="11" fill="#6E6E73">uint32 (4B)</text>
+    <rect x="196" y="148" width="152" height="96" class="card" stroke-width="1.2"/>
+    <text x="214" y="188" font-size="12" class="ink-text" font-weight="600">META_LEN</text>
+    <text x="214" y="210" font-size="11" class="muted-text">uint32 (4B)</text>
 
-    <rect x="348" y="148" width="264" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-    <text x="366" y="188" font-size="12" font-weight="600">HEADER RECORDS x N</text>
-    <text x="366" y="210" font-size="11" fill="#6E6E73">rel_path | byte_len | mode</text>
+    <rect x="348" y="148" width="264" height="96" class="card" stroke-width="1.2"/>
+    <text x="366" y="188" font-size="12" class="ink-text" font-weight="600">HEADER RECORDS x N</text>
+    <text x="366" y="210" font-size="11" class="muted-text">rel_path | byte_len | mode</text>
 
-    <rect x="612" y="148" width="284" height="96" fill="#111111"/>
-    <text x="632" y="188" font-size="12" fill="#FFFFFF" font-weight="600">ENCRYPTED PAYLOAD</text>
-    <text x="632" y="210" font-size="11" fill="#E5E5EA">repeating_xor(bytes, key)</text>
+    <rect x="612" y="148" width="284" height="96" class="solid"/>
+    <text x="632" y="188" font-size="12" class="inv-text" font-weight="600">ENCRYPTED PAYLOAD</text>
+    <text x="632" y="210" font-size="11" class="inv-sub">repeating_xor(bytes, key)</text>
 
-    <!-- Stream Transform Detail -->
-    <line x1="64" y1="296" x2="896" y2="296" stroke="#E5E5EA" stroke-width="1"/>
-    <text x="64" y="330" font-size="11" fill="#6E6E73">REVERSIBLE BITWISE STREAM &amp; FORMAT COVERAGE</text>
+    <line x1="64" y1="296" x2="896" y2="296" class="rule" stroke-width="1"/>
+    <text x="64" y="330" font-size="11" class="muted-text">REVERSIBLE BITWISE STREAM &amp; FORMAT COVERAGE</text>
 
-    <rect x="64" y="352" width="400" height="120" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
-    <text x="84" y="384" font-size="11" font-weight="600">PACKING INVARIANT</text>
-    <text x="84" y="412" font-size="11" fill="#6E6E73">18+ formats (source, PNG, PDF, WAV, bin)</text>
-    <text x="84" y="436" font-size="11" fill="#6E6E73">Exact relative directory tree preserved</text>
-    <text x="84" y="460" font-size="11" fill="#6E6E73">Zero compression artifacts or runtime deps</text>
+    <rect x="64" y="352" width="400" height="120" class="card" stroke-width="1"/>
+    <text x="84" y="384" font-size="11" class="ink-text" font-weight="600">PACKING INVARIANT</text>
+    <text x="84" y="412" font-size="11" class="muted-text">18+ formats (source, PNG, PDF, WAV, bin)</text>
+    <text x="84" y="436" font-size="11" class="muted-text">Exact relative directory tree preserved</text>
+    <text x="84" y="460" font-size="11" class="muted-text">Zero compression artifacts or runtime deps</text>
 
-    <rect x="496" y="352" width="400" height="120" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
-    <text x="516" y="384" font-size="11" font-weight="600">CIPHER SYMMETRY</text>
-    <text x="516" y="412" font-size="11" fill="#6E6E73">encode: C[i] = P[i] XOR K[i mod len(K)]</text>
-    <text x="516" y="436" font-size="11" fill="#6E6E73">decode: P[i] = C[i] XOR K[i mod len(K)]</text>
-    <text x="516" y="460" font-size="11" fill="#6E6E73">Header verified via magic signature first</text>
+    <rect x="496" y="352" width="400" height="120" class="card" stroke-width="1"/>
+    <text x="516" y="384" font-size="11" class="ink-text" font-weight="600">CIPHER SYMMETRY</text>
+    <text x="516" y="412" font-size="11" class="muted-text">encode: C[i] = P[i] XOR K[i mod len(K)]</text>
+    <text x="516" y="436" font-size="11" class="muted-text">decode: P[i] = C[i] XOR K[i mod len(K)]</text>
+    <text x="516" y="460" font-size="11" class="muted-text">Header verified via magic signature first</text>
   </g>
 </svg>

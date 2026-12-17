@@ -1,44 +1,59 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="Concurrent FTP Server Fork-Per-Connection Wire Protocol Plate">
-  <rect width="960" height="540" fill="#F5F5F7"/>
-  <g font-family="ui-monospace, Menlo, monospace" fill="#111111" stroke-linecap="square">
-    <text x="64" y="64" font-size="12" fill="#6E6E73" letter-spacing="1.5">PLATE 03 — CONCURRENT TCP FILE PROTOCOL (POSIX C / FORK-PER-CONNECTION)</text>
-    <line x1="64" y1="80" x2="896" y2="80" stroke="#E5E5EA" stroke-width="1"/>
+  <style>
+    .bg { fill: #F5F5F7; }
+    .card { fill: #FFFFFF; stroke: #111111; }
+    .solid { fill: #111111; }
+    .ink-text { fill: #111111; }
+    .inv-text { fill: #FFFFFF; }
+    .muted-text { fill: #6E6E73; }
+    .rule { stroke: #E5E5EA; }
+    .ink-line { stroke: #111111; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #111111; }
+      .card { fill: #080808; stroke: #F5F5F7; }
+      .solid { fill: #F5F5F7; }
+      .ink-text { fill: #F5F5F7; }
+      .inv-text { fill: #080808; }
+      .muted-text { fill: #8E8E93; }
+      .rule { stroke: #2C2C2E; }
+      .ink-line { stroke: #F5F5F7; }
+    }
+  </style>
+  <rect width="960" height="540" class="bg"/>
+  <g font-family="ui-monospace, Menlo, monospace" stroke-linecap="square">
+    <text x="64" y="64" font-size="12" class="muted-text" letter-spacing="1.5">PLATE 03 — CONCURRENT TCP FILE PROTOCOL (POSIX C / FORK-PER-CONNECTION)</text>
+    <line x1="64" y1="80" x2="896" y2="80" class="rule" stroke-width="1"/>
 
-    <!-- Master Listener -->
-    <rect x="64" y="128" width="220" height="240" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-    <text x="84" y="160" font-size="11" fill="#6E6E73">MASTER PROCESS</text>
-    <text x="84" y="186" font-size="12" font-weight="600">bind(:2121)</text>
-    <line x1="84" y1="204" x2="264" y2="204" stroke="#E5E5EA" stroke-width="1"/>
-    <text x="84" y="232" font-size="11">listen(SOMAXCONN)</text>
-    <text x="84" y="258" font-size="11">accept() -> conn_fd</text>
-    <text x="84" y="284" font-size="11">pid = fork()</text>
-    <rect x="84" y="308" width="180" height="40" fill="#111111"/>
-    <text x="100" y="332" font-size="11" fill="#FFFFFF">close(conn_fd) LOOP</text>
+    <rect x="64" y="128" width="220" height="240" class="card" stroke-width="1.2"/>
+    <text x="84" y="160" font-size="11" class="muted-text">MASTER PROCESS</text>
+    <text x="84" y="186" font-size="12" class="ink-text" font-weight="600">bind(:2121)</text>
+    <line x1="84" y1="204" x2="264" y2="204" class="rule" stroke-width="1"/>
+    <text x="84" y="232" font-size="11" class="ink-text">listen(SOMAXCONN)</text>
+    <text x="84" y="258" font-size="11" class="ink-text">accept() -&gt; conn_fd</text>
+    <text x="84" y="284" font-size="11" class="ink-text">pid = fork()</text>
+    <rect x="84" y="308" width="180" height="40" class="solid"/>
+    <text x="100" y="332" font-size="11" class="inv-text">close(conn_fd) LOOP</text>
 
-    <!-- Fork branches -->
-    <line x1="284" y1="204" x2="368" y2="164" stroke="#111111" stroke-width="1.2"/>
-    <line x1="284" y1="284" x2="368" y2="304" stroke="#111111" stroke-width="1.2"/>
+    <line x1="284" y1="204" x2="368" y2="164" class="ink-line" stroke-width="1.2"/>
+    <line x1="284" y1="284" x2="368" y2="304" class="ink-line" stroke-width="1.2"/>
 
-    <!-- Child 1 -->
-    <rect x="368" y="120" width="528" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-    <text x="388" y="148" font-size="11" fill="#6E6E73">CHILD PID 4012 — CLIENT A SESSION</text>
-    <text x="388" y="176" font-size="11">1. RECV  "firmware.bin\n"</text>
-    <text x="388" y="198" font-size="11">2. SEND  "SIZE 1048576\n"  ->  4096B RAW TCP STREAM  ->  _exit(0)</text>
+    <rect x="368" y="120" width="528" height="108" class="card" stroke-width="1.2"/>
+    <text x="388" y="148" font-size="11" class="muted-text">CHILD PID 4012 — CLIENT A SESSION</text>
+    <text x="388" y="176" font-size="11" class="ink-text">1. RECV  "firmware.bin\n"</text>
+    <text x="388" y="198" font-size="11" class="ink-text">2. SEND  "SIZE 1048576\n"  -&gt;  4096B RAW TCP STREAM  -&gt;  _exit(0)</text>
 
-    <!-- Child 2 -->
-    <rect x="368" y="260" width="528" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-    <text x="388" y="288" font-size="11" fill="#6E6E73">CHILD PID 4013 — CLIENT B SESSION (CONCURRENT)</text>
-    <text x="388" y="316" font-size="11">1. RECV  "archive.tar.gz\n"</text>
-    <text x="388" y="338" font-size="11">2. SEND  "SIZE 8388608\n"  ->  4096B RAW TCP STREAM  ->  _exit(0)</text>
+    <rect x="368" y="260" width="528" height="108" class="card" stroke-width="1.2"/>
+    <text x="388" y="288" font-size="11" class="muted-text">CHILD PID 4013 — CLIENT B SESSION (CONCURRENT)</text>
+    <text x="388" y="316" font-size="11" class="ink-text">1. RECV  "archive.tar.gz\n"</text>
+    <text x="388" y="338" font-size="11" class="ink-text">2. SEND  "SIZE 8388608\n"  -&gt;  4096B RAW TCP STREAM  -&gt;  _exit(0)</text>
 
-    <!-- Wire Framing -->
-    <line x1="64" y1="408" x2="896" y2="408" stroke="#E5E5EA" stroke-width="1"/>
-    <text x="64" y="436" font-size="11" fill="#6E6E73">DETERMINISTIC WIRE FRAMING</text>
-    <rect x="64" y="452" width="220" height="36" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
-    <text x="82" y="474" font-size="11">FILENAME REQUEST</text>
-    <rect x="284" y="452" width="220" height="36" fill="#FFFFFF" stroke="#111111" stroke-width="1"/>
-    <text x="302" y="474" font-size="11">SIZE &lt;BYTES&gt;\n HEADER</text>
-    <rect x="504" y="452" width="392" height="36" fill="#111111"/>
-    <text x="524" y="474" font-size="11" fill="#FFFFFF">RAW OCTET STREAM  [CHUNK_SIZE = 4096B]</text>
+    <line x1="64" y1="408" x2="896" y2="408" class="rule" stroke-width="1"/>
+    <text x="64" y="436" font-size="11" class="muted-text">DETERMINISTIC WIRE FRAMING</text>
+    <rect x="64" y="452" width="220" height="36" class="card" stroke-width="1"/>
+    <text x="82" y="474" font-size="11" class="ink-text">FILENAME REQUEST</text>
+    <rect x="284" y="452" width="220" height="36" class="card" stroke-width="1"/>
+    <text x="302" y="474" font-size="11" class="ink-text">SIZE &lt;BYTES&gt;\n HEADER</text>
+    <rect x="504" y="452" width="392" height="36" class="solid"/>
+    <text x="524" y="474" font-size="11" class="inv-text">RAW OCTET STREAM  [CHUNK_SIZE = 4096B]</text>
   </g>
 </svg>
