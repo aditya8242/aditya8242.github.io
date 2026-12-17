@@ -79,8 +79,7 @@ a {
   transition: color var(--ease), opacity var(--ease), border-color var(--ease);
 }
 
-a:focus-visible,
-button:focus-visible {
+a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -121,10 +120,6 @@ button:focus-visible {
   margin-right: auto;
   padding-left: var(--gutter);
   padding-right: var(--gutter);
-}
-
-.measure {
-  max-width: var(--measure-read);
 }
 
 /* --------------------------------------------------------------------------
@@ -428,15 +423,6 @@ button:focus-visible {
   color: var(--ink);
 }
 
-.essay-body h3 {
-  margin: 1.75em 0 0.6em 0;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
 .essay-body ul,
 .essay-body ol {
   margin: 0 0 1.5em 0;
@@ -613,6 +599,14 @@ button:focus-visible {
   font-size: 0.9375rem;
   line-height: 1.55;
   color: var(--muted);
+}
+
+.inline-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  font-size: 0.9375rem;
+  margin: 0;
 }
 
 /* --------------------------------------------------------------------------
